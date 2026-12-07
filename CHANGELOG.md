@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.0 - 2026-12-07
+
+### Changed
+
+- Generated workspaces depend on `asciidoc-abundant-tree` `^0.9.0`. Its breaking changes are in the object model's section `span` and `source` in single-file mode and in book-entry `sourceSpan`; the runtime reads book-entry sections' `span`, which was already the heading slice, and the projection's headlines, address paths and labels, so links, anchors, the page map and the copied source bundle of the sample books are unchanged.
+- A heading written with a trailing anchor (`== 红烧肉 [[hongshao]]`) now binds by its title and by its ID as the author's label: `asciidoc-abundant-tree` 0.9.0 no longer keeps the anchor in the headline or treats the ID as generated.
+
+### Upgrading an existing workspace
+
+In your `package.json`, set `"asciidoc-abundant-tree": "^0.9.0"` and run `pnpm install`. `tools/adoc-books.mjs` is unchanged; there is no need to copy it. Books need no change.
+
 ## 0.10.0 - 2026-11-02
 
 ### Changed
